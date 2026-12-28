@@ -6,7 +6,7 @@ menu_item:main:Google Drive:nickel_open:library:gdrivestore
 menu_item:main:Dark Mode:nickel_setting:toggle:dark_mode
 
 # --- System Tools ---
-menu_item:main:Reboot:cmd_spawn:[ -x /mnt/onboard/.adds/kobo-cwa/switch-api.sh ] && /mnt/onboard/.adds/kobo-cwa/switch-api.sh --sync ; reboot
+menu_item:main:Reboot:cmd_spawn:[ -f /mnt/onboard/.adds/kobo-cwa/switch-api.sh ] && sh /mnt/onboard/.adds/kobo-cwa/switch-api.sh --sync ; reboot
 
 # --- Tailscale ---
 # Step 1: Uncomment during installation, remove when done (see README step 7.2)
@@ -15,8 +15,13 @@ menu_item:main:Reboot:cmd_spawn:[ -x /mnt/onboard/.adds/kobo-cwa/switch-api.sh ]
 #menu_item:main:Tailscale Log:cmd_output:9999:tail -n 5 /mnt/onboard/tailscale.log
 
 # Step 2: Uncomment after Tailscale is installed and authenticated (see README step 7.5)
-#menu_item:main:Tailscale:cmd_output:9999:/mnt/onboard/.adds/tailscale/tailscale.sh up 2>/dev/null ; /mnt/onboard/.adds/kobo-cwa/switch-api.sh http://your-tailscale-ip:8083/kobo/your-key
-#menu_item:main:Tailscale Down:cmd_output:9999:/mnt/onboard/.adds/tailscale/tailscale.sh down 2>/dev/null ; /mnt/onboard/.adds/kobo-cwa/switch-api.sh http://your-local-ip:8083/kobo/your-key
+#menu_item:main:Tailscale:cmd_spawn:sh /mnt/onboard/.adds/kobo-cwa/toggle-tailscale.sh up http://your-tailscale-ip:8083/kobo/your-key
+#menu_item:main:Tailscale Down:cmd_spawn:sh /mnt/onboard/.adds/kobo-cwa/toggle-tailscale.sh down http://your-local-ip:8083/kobo/your-key
+#menu_item:main:Tailscale Status:cmd_output:9999:tail -n 8 /mnt/onboard/tailscale-toggle.log
+
+# Optional CWA checks (see README step 8). Set BOOK_ID in test-cwa-network.sh.
+#menu_item:main:Test CWA Download:cmd_spawn:sh /mnt/onboard/.adds/kobo-cwa/test-cwa-network.sh
+#menu_item:main:CWA Test Results:cmd_output:9999:cat /mnt/onboard/cwa-network-test.log
 
 # Uninstall: Uncomment to remove Tailscale, remove afterwards (see README step 7.7)
 #menu_item:main:Uninstall Tailscale:cmd_spawn:tailscale down; killall tailscaled; rm -rf /mnt/onboard/tailscale /usr/local/tailscale; rm -f /usr/bin/tailscale /usr/bin/tailscaled /etc/udev/rules.d/98-tailscale.rules
